@@ -5,6 +5,10 @@ const api = axios.create({
     withCredentials:true
 })
 
+const userApi = axios.create({
+    baseURL:"/api/users",
+    withCredentials:true
+})
 
 export async function register({email,password,fullname,contact,isSeller})
 {
@@ -20,6 +24,29 @@ export async function login({email,contact,password})
     const response = await api.post("/login",{
         email,contact,password
     })
+
+    return response.data
+}
+
+export async function logout()
+{
+    const response = await api.post("/logout")
+
+    return response.data
+}
+
+export async function getProfile()
+{
+    const response = await userApi.get("/profile")
+
+    return response.data
+
+
+}
+
+export async function updateProfile(profile)
+{
+    const response = await userApi.patch("/profile", profile)
 
     return response.data
 }

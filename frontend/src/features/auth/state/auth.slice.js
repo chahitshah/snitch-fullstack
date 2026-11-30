@@ -1,26 +1,30 @@
+
 import { createSlice } from "@reduxjs/toolkit";
 
 const authSlice = createSlice({
-    name:"auth",
-    initialState:{
-        user:null,
-        loading:false,
-        error:null
-
+    name: "auth",
+    initialState: {
+        user: null,
+        loading: false,
+        error: null
     },
-    reducers:{
-        setUser:(state,action)=>{
-            state.user = action.payload
+    reducers: {
+        setUser: (state, action) => {
+            state.user = action.payload;
         },
-        setLoading:(state,action)=>{
-            state.loading = action.payload
+        setLoading: (state, action) => {
+            state.loading = action.payload;
         },
-        setError:(state,action)=>{
-            state.error = action.payload
+        setError: (state, action) => {
+            state.error = action.payload;
+        },
+        clearUser: (state) => {
+            state.user = null;
+            state.error = null;
         }
     }
-})
+});
 
-export const {setError,setLoading,setUser} = authSlice.actions
+export const { setError, setLoading, setUser, clearUser } = authSlice.actions;
 
-export default authSlice.reducer
+export default authSlice.reducer;

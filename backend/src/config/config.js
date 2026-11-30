@@ -24,13 +24,42 @@ if(!process.env.IMAGEKIT_PRIVATE_KEY)
     throw new Error("IMAGEKIT_PRIVATE_KEY is not defined in the .env file")
 }
 
+if(!process.env.REDIS_HOST)
+{
+    throw new Error("REDIS_HOST is not defined in the .env file")
+}
+
+if(!process.env.REDIS_PORT)
+{
+    throw new Error("REDIS_PORT is not defined in the .env file")
+}
+
+if(!process.env.REDIS_USERNAME)
+{
+    throw new Error("REDIS_USERNAME is not defined in the .env file")
+}
+
+if(!process.env.REDIS_PASSWORD)
+{
+    throw new Error("REDIS_PASSWORD is not defined in the .env file")
+}
+
+if (process.env.REDIS_TLS === undefined) {
+    throw new Error("REDIS_TLS is not defined in the .env file");
+}
+
 
 export const config ={
     mongoURI: process.env.MONGO_URI,
     jwtSecret: process.env.JWT_SECRET,
     GOOGLE_CLIENT_ID:process.env.GOOGLE_CLIENT_ID,
     GOOGLE_CLIENT_SECRET:process.env.GOOGLE_CLIENT_SECRET,
-    IMAGEKIT_PRIVATE_KEY:process.env.IMAGEKIT_PRIVATE_KEY
+    IMAGEKIT_PRIVATE_KEY:process.env.IMAGEKIT_PRIVATE_KEY,
+    REDIS_HOST:process.env.REDIS_HOST,
+    REDIS_PORT: Number(process.env.REDIS_PORT),
+    REDIS_USERNAME:process.env.REDIS_USERNAME,
+    REDIS_PASSWORD:process.env.REDIS_PASSWORD,
+    REDIS_TLS:process.env.REDIS_TLS
 
 
 }

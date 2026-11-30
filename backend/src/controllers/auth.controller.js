@@ -1,44 +1,42 @@
-import jwt from "jsonwebtoken"; 
+import jwt from "jsonwebtoken";
 import userModel from "../models/user.model.js";
-import {config} from "../config/config.js"
+import { config } from "../config/config.js"
+import redisClient from "../config/redis.config.js";
 
 
-async function sendTokenResponse(user,res,message)
-{
+async function sendTokenResponse(user, res, message) {
     const token = jwt.sign({
-        id:user._id
-    },config.jwtSecret,{expiresIn:'7d'})
+        id: user._id
+    }, config.jwtSecret, { expiresIn: '7d' })
 
-    res.cookie("token",token)
+    res.cookie("token", token, { path: "/" })
 
     res.status(200).json({
         message,
-        user:{
-            id:user._id,
-            fullname:user.fullname,
-            email:user.email,
-            contact:user.contact,
-            role:user.role
-            
+        user: {
+            id: user._id,
+            fullname: user.fullname,
+            email: user.email,
+            contact: user.contact,
+            role: user.role
+
         }
     })
 }
 
-export const registeruser = async(req,res)=>
-{
-    const {email,password,fullname,contact,isSeller} = req.body
+export const registeruser = async (req, res) => {
+    const { email, password, fullname, contact, isSeller } = req.body
 
-    try{
+    try {
         const isuserExist = await userModel.findOne({
-            $or:[
-                {email},
-                {contact}
+            $or: [
+                { email },
+                { contact }
             ]
         })
 
-        if(isuserExist)
-        {
-            return res.status(400).json({message:"User already exists"})
+        if (isuserExist) {
+            return res.status(400).json({ message: "User already exists" })
         }
 
         const newUser = await userModel.create({
@@ -46,52 +44,92 @@ export const registeruser = async(req,res)=>
             password,
             fullname,
             contact,
-            role:isSeller?"seller":"buyer"
+            role: isSeller ? "seller" : "buyer"
         })
-        
-        await sendTokenResponse(newUser,res,"User Registerd Successfully ")
+
+        await sendTokenResponse(newUser, res, "User Registerd Successfully ")
 
     }
-    catch(error){
-        return res.status(500).json({message:"Internal server error "})
+    catch (error) {
+        return res.status(500).json({ message: "Internal server error " })
     }
 }
 
-export const loginuser = async(req,res)=>{
+export const loginuser = async (req, res) => {
 
-    const{email,contact,password}=req.body
+    const { email, contact, password } = req.body
 
-    try{
+    try {
         const isuserExist = await userModel.findOne({
-            $or:[
-                {email},
-                {contact}
+            $or: [
+                { email },
+                { contact }
             ]
         }).select("+password")
-        
-        if(!isuserExist)
-        {
-            return res.status(400).json({message:"Invalid Email or Password"})
+
+        if (!isuserExist) {
+            return res.status(400).json({ message: "Invalid Email or Password" })
 
         }
 
         const checkpassowrd = await isuserExist.comparePassword(password)
 
-        if(!checkpassowrd)
-        {
-            return res.status(400).json({message:"Invalid Email or Password"})
+        if (!checkpassowrd) {
+            return res.status(400).json({ message: "Invalid Email or Password" })
         }
 
-        await sendTokenResponse(isuserExist,res,"Login Successfully")
+        await sendTokenResponse(isuserExist, res, "Login Successfully")
 
 
-    }catch(err)
-    {
-        return res.status(500).json({message:"Internal server error "})
+    } catch (err) {
+        return res.status(500).json({ message: "Internal server error " })
     }
 }
 
-export const googleCallback = async(req,res)=>{
+
+export const logoutuser = async (req, res) => {
+    const token = req.cookies.token;
+
+    if (!token) {
+        return res.status(401).json({
+            success: false,
+            message: "No authentication token found"
+        });
+    }
+
+    try {
+        const decoded = jwt.verify(token, config.jwtSecret);
+
+        const currentTimeInSeconds = Math.floor(Date.now() / 1000);
+        const remainingTime = decoded.exp - currentTimeInSeconds;
+
+        if (remainingTime > 0) {
+            await redisClient.set(
+                `blacklist:${token}`,
+                "revoked",
+                { EX: remainingTime }
+            );
+        }
+
+        res.clearCookie("token", { path: "/" });
+
+        return res.status(200).json({
+            success: true,
+            message: "Logged out successfully"
+        });
+
+    } catch (err) {
+        console.error("Logout Error:", err);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error during logout"
+        });
+    }
+};
+
+
+export const googleCallback = async (req, res) => {
     try {
         const { id, displayName, emails } = req.user
         const email = emails?.[0]?.value
@@ -120,6 +158,7 @@ export const googleCallback = async(req,res)=>{
         res.cookie("token", token, {
             httpOnly: true,
             sameSite: "lax",
+            path: "/",
             maxAge: 7 * 24 * 60 * 60 * 1000
         })
 

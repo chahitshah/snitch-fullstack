@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { useProduct } from "../hook/useProduct.js";
+import Navbar from "../../../components/Navbar.jsx";
 
 const initialForm = {
   title: "",
@@ -135,18 +135,10 @@ export default function CreateProduct() {
   }
 
   return (
-    <main className="min-h-dvh bg-[#f5f5f1] px-4 py-4 sm:px-6 sm:py-6 lg:h-dvh lg:min-h-[680px] lg:overflow-hidden">
-      <div className="mx-auto flex min-h-[calc(100dvh-2rem)] max-w-5xl flex-col lg:h-full lg:min-h-0">
-        <header className="mb-5 flex shrink-0 items-center justify-between gap-4">
-          <Link className="inline-flex items-center gap-2 font-bold tracking-[-0.8px] text-[#20231f] no-underline" to="/welcome" aria-label="Snitch home">
-            <span className="grid size-8 place-items-center rounded-[10px] bg-[#314d3b] font-serif text-[21px] leading-none text-white" aria-hidden="true">s</span>
-            <span className="text-xl">snitch</span>
-          </Link>
-          <Link className="text-sm font-semibold text-[#526653] underline-offset-4 hover:underline" to="/welcome">
-            Back to home
-          </Link>
-        </header>
-
+    <div className="min-h-dvh bg-[#f5f5f1]">
+      <Navbar />
+      <main className="px-4 py-4 sm:px-6 sm:py-6 lg:h-[calc(100dvh-4rem)] lg:min-h-[680px] lg:overflow-hidden">
+       <div className="mx-auto flex min-h-[calc(100dvh-6rem)] max-w-5xl flex-col lg:h-full lg:min-h-0">
         <div className="mb-5 shrink-0">
           <p className="mb-1 text-[11px] font-bold uppercase tracking-[1.15px] text-[#718071]">Seller studio</p>
           <h1 className="m-0 text-2xl font-semibold tracking-[-1.2px] text-[#20231f] sm:text-3xl">Create a product</h1>
@@ -341,6 +333,7 @@ export default function CreateProduct() {
           </section>
         </div>
       )}
-    </main>
+      </main>
+    </div>
   );
 }

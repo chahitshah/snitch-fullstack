@@ -3,6 +3,7 @@ import morgan from "morgan"
 import cookieParser from "cookie-parser"
 import authRoutes from "./routes/auth.routes.js";
 import productRoutes from "./routes/product.routes.js"
+import userRoutes from "./routes/user.routes.js"
 import cors from "cors";
 import passport from 'passport';
 import { Strategy as GoogleStrategy } from 'passport-google-oauth20';
@@ -35,5 +36,6 @@ app.use(
 
 app.use("/api/auth",authRoutes)
 app.use("/api",productRoutes)
+app.use("/api/users",userRoutes)
 
 export default app
