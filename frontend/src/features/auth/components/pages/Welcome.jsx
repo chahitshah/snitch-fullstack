@@ -13,14 +13,17 @@ function getErrorMessage(error, fallback) {
 }
 
 const Welcome = () => {
-  const { getProfile, updateProfile } = useAuth();
+  const { getProfile, handleSetPassword, updateProfile } = useAuth();
   const navigate = useNavigate();
   const [contact, setContact] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [profileError, setProfileError] = useState("");
-  const [contactError, setContactError] = useState("");
+  const [setupError, setSetupError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+  const [isPasswordSet, setIsPasswordSet] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
@@ -57,10 +60,21 @@ const Welcome = () => {
 
   async function submitContact(event) {
     event.preventDefault();
-    setContactError("");
+    setSetupError("");
+
+    if (password !== confirmPassword) {
+      setSetupError("Your passwords do not match.");
+      return;
+    }
+
     setIsSaving(true);
 
     try {
+      if (!isPasswordSet) {
+        await handleSetPassword({ password });
+        setIsPasswordSet(true);
+      }
+
       await updateProfile({ contact: contact.trim() });
       setIsAuthenticated(true);
     } catch (error) {
@@ -69,8 +83,8 @@ const Welcome = () => {
         return;
       }
 
-      setContactError(
-        getErrorMessage(error, "We couldn't save your contact number. Please try again."),
+      setSetupError(
+        getErrorMessage(error, "We couldn't finish setting up your account. Please try again."),
       );
     } finally {
       setIsSaving(false);
@@ -116,7 +130,7 @@ const Welcome = () => {
             <div className="my-5">
               <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[1.15px] text-[#718071]">One last step</p>
               <h1 className="m-0 text-[28px] font-semibold tracking-[-1.25px] leading-tight text-[#20231f]" id="welcome-title">Add your contact number</h1>
-              <p className="mt-1 text-sm leading-relaxed text-[#777b74]">We need this to finish setting up your account.</p>
+              <p className="mt-1 text-sm leading-relaxed text-[#777b74]">Add a contact number and create a password so you can also sign in with your email.</p>
             </div>
 
             <form className="grid gap-3" onSubmit={submitContact}>
@@ -133,7 +147,35 @@ const Welcome = () => {
                 />
               </label>
 
-              {contactError && <p className="text-xs leading-relaxed text-[#a23c36]" role="alert">{contactError}</p>}
+              <label className="grid gap-1.5 text-xs font-semibold text-[#3c403b]">
+                <span>Create a password</span>
+                <input
+                  className="h-[42px] w-full rounded-[9px] border border-[#e4e6df] bg-white px-3 text-[13px] font-normal text-[#20231f] outline-none transition placeholder:text-[#a4a8a0] focus:border-[#708876] focus:ring-[3px] focus:ring-[#4b7053]/10"
+                  autoComplete="new-password"
+                  minLength={6}
+                  onChange={(event) => setPassword(event.target.value)}
+                  placeholder="At least 6 characters"
+                  required
+                  type="password"
+                  value={password}
+                />
+              </label>
+
+              <label className="grid gap-1.5 text-xs font-semibold text-[#3c403b]">
+                <span>Confirm password</span>
+                <input
+                  className="h-[42px] w-full rounded-[9px] border border-[#e4e6df] bg-white px-3 text-[13px] font-normal text-[#20231f] outline-none transition placeholder:text-[#a4a8a0] focus:border-[#708876] focus:ring-[3px] focus:ring-[#4b7053]/10"
+                  autoComplete="new-password"
+                  minLength={6}
+                  onChange={(event) => setConfirmPassword(event.target.value)}
+                  placeholder="Enter your password again"
+                  required
+                  type="password"
+                  value={confirmPassword}
+                />
+              </label>
+
+              {setupError && <p className="text-xs leading-relaxed text-[#a23c36]" role="alert">{setupError}</p>}
               <button
                 className="mt-0.5 min-h-[43px] rounded-[9px] bg-[#314d3b] text-[13px] font-semibold text-white transition hover:bg-[#263d2e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#708876] disabled:cursor-wait disabled:opacity-70"
                 disabled={isSaving}

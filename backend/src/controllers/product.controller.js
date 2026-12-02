@@ -66,3 +66,25 @@ export const registerProduct = async (req, res) => {
         });
     }
 };
+
+export const getAllProducts = async (req, res) => {
+    try {
+        const products = await productModel
+            .find()
+            .populate("seller", "fullname email");
+
+        return res.status(200).json({
+            success: true,
+            message: "All products fetched successfully",
+            products
+        });
+
+    } catch (err) {
+        console.error("Get all products error:", err);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch products"
+        });
+    }
+};

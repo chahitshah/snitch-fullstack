@@ -1,6 +1,6 @@
 import { useDispatch } from "react-redux";
-import { addProduct } from "../state/product.slice.js";
-import { createProduct } from "../services/products.api.js";
+import { addProduct,setProducts } from "../state/product.slice.js";
+import { createProduct,getAllProducts } from "../services/products.api.js";
 
 export const useProduct = () => {
     const dispatch = useDispatch();
@@ -13,5 +13,13 @@ export const useProduct = () => {
         return data;
     }
 
-    return { handleCreateProduct };
+    async function handleGetAllProducts()
+    {
+        const data = await getAllProducts()
+        dispatch(setProducts(data.products));
+
+        return data 
+    }
+
+    return { handleCreateProduct,handleGetAllProducts };
 };

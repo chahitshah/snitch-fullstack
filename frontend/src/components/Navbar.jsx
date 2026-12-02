@@ -45,7 +45,7 @@ export default function Navbar() {
   }
 
   const navigationItems = [
-    { label: "Home", to: "/welcome" },
+    { label: "Home", to: user?.role === "seller" ? "/products/all" : "/welcome" },
     ...(user?.role === "seller"
       ? [{ label: "Seller studio", mobileLabel: "Sell", to: "/products/create" }]
       : []),

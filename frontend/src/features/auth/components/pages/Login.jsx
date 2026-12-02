@@ -22,8 +22,8 @@ export default function Login() {
       : { email: "", contact: trimmedIdentifier, password };
 
     try {
-      await handleLogin(credentials);
-      navigate("/welcome", { replace: true });
+      const user = await handleLogin(credentials);
+      navigate(user?.role === "seller" ? "/products/all" : "/welcome", { replace: true });
     } catch (requestError) {
       const responseData = requestError.response?.data;
       setError(

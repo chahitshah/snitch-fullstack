@@ -129,6 +129,51 @@ export const logoutuser = async (req, res) => {
 };
 
 
+export const setPassword = async (req, res) => {
+    try {
+        const userId = req.user._id;
+        const { password } = req.body;
+
+        // 1. Find the existing user
+        const user = await userModel.findById(userId).select("+password");
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        // 2. Check whether password already exists
+        if (user.password) {
+            return res.status(400).json({
+                success: false,
+                message: "Password is already set. Please use change password."
+            });
+        }
+
+        // 3. Set the new password
+        user.password = password;
+
+        // 4. Save the user
+        await user.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Password set successfully"
+        });
+
+    } catch (err) {
+        console.error("Set password error:", err);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to set password"
+        });
+    }
+};
+
+
 export const googleCallback = async (req, res) => {
     try {
         const { id, displayName, emails } = req.user

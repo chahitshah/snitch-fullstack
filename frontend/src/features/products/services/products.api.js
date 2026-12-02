@@ -15,3 +15,10 @@ export async function createProduct(formData) {
     return response.data;
 }
 
+export async function getAllProducts()
+{
+    const response = await productsapi.get("/products")
+
+    return response.data
+}
+

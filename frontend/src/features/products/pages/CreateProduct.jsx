@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useProduct } from "../hook/useProduct.js";
 import Navbar from "../../../components/Navbar.jsx";
 
@@ -24,6 +25,7 @@ function getErrorMessage(error) {
 
 export default function CreateProduct() {
   const { handleCreateProduct } = useProduct();
+  const navigate = useNavigate();
   const [form, setForm] = useState(initialForm);
   const [images, setImages] = useState([]);
   const [previews, setPreviews] = useState([]);
@@ -121,7 +123,7 @@ export default function CreateProduct() {
     setIsSubmitting(true);
     try {
       const response = await handleCreateProduct(formData);
-      setSuccess(response.message ?? "Product created successfully.");
+      navigate("/products/all", { state: { notice: response.message ?? "Product created successfully." } });
       setForm(initialForm);
       setImages([]);
       setPreviews([]);

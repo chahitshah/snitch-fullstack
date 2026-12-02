@@ -44,9 +44,23 @@ export async function getProfile()
 
 }
 
+export async function setPassword(password)
+{
+    const response = await api.post("/set-password",{password})
+
+    return response.data
+}
+
 export async function updateProfile(profile)
 {
     const response = await userApi.patch("/profile", profile)
 
     return response.data
+}
+
+export async function getMe()
+{
+    const response = await userApi.get("/getMe")
+
+    return response.data 
 }
