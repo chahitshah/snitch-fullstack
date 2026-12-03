@@ -68,6 +68,11 @@ if(!process.env.SMTP_EMAIL)
     throw new Error("Google SMTP Refresh token is not defined in the .env file")
 }
 
+if(!process.env.OTP_SECRET)
+{
+    throw new Error("OTP service key is not defined in the .env file ")
+}
+
 
 export const config ={
     mongoURI: process.env.MONGO_URI,
@@ -83,7 +88,8 @@ export const config ={
     SMTP_REFRESH_TOKEN:process.env.SMTP_REFRESH_TOKEN,
     SMTP_CLIENT_SECRET:process.env.SMTP_CLIENT_SECRET,
     SMTP_CLIENT_ID:process.env.SMTP_CLIENT_ID,
-    SMTP_EMAIL:process.env.SMTP_EMAIL
+    SMTP_EMAIL:process.env.SMTP_EMAIL,
+    OTP_SECRET:process.env.OTP_SECRET
 
 
 }

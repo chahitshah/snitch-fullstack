@@ -5,6 +5,9 @@ import Login from "../features/auth/components/pages/Login.jsx";
 import Register from "../features/auth/components/pages/Register.jsx";
 import Welcome from "../features/auth/components/pages/Welcome.jsx";
 import Profile from "../features/auth/components/pages/Profile.jsx";
+import ForgotPassword from "../features/auth/components/pages/ForgotPassword.jsx";
+import VerifyResetOTP from "../features/auth/components/pages/VerifyResetOTP.jsx";
+import ResetPassword from "../features/auth/components/pages/ResetPassword.jsx";
 
 import CreateProduct from "../features/products/pages/CreateProduct.jsx";
 import AllProducts from "../features/products/pages/AllProducts.jsx";
@@ -32,6 +35,9 @@ export default function AppRoutes() {
         <Route path="/welcome" element={<Welcome />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/verify-reset-otp" element={<VerifyResetOTP />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/products/all" element={<AllProducts />} />
 
         {/* Authenticated routes */}

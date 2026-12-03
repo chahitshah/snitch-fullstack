@@ -83,11 +83,21 @@ export default function Login() {
             />
           </label>
 
+          <div className="-mt-1 text-right">
+            <Link className="text-xs font-semibold text-[#314d3b] no-underline hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#708876]" to="/forgot-password">Forgot password?</Link>
+          </div>
+
           {error && <p className="text-xs leading-relaxed text-[#a23c36]" role="alert">{error}</p>}
           <button className="mt-0.5 min-h-[43px] rounded-[9px] bg-[#314d3b] text-[13px] font-semibold text-white transition hover:bg-[#263d2e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#708876] disabled:cursor-wait disabled:opacity-70" disabled={isSubmitting} type="submit">
             {isSubmitting ? "Signing in…" : "Sign in"}
           </button>
         </form>
+
+        {location.state?.passwordReset && (
+          <p className="mt-3 rounded-lg bg-[#f1f6ef] px-3 py-2.5 text-xs leading-relaxed text-[#36583c]" role="status">
+            Your password has been updated. Sign in with your new password.
+          </p>
+        )}
 
         <div className="my-3 flex items-center gap-3 text-[11px] uppercase text-[#969b93]" aria-hidden="true"><span className="h-px flex-1 bg-[#e7e9e3]" /><span>or</span><span className="h-px flex-1 bg-[#e7e9e3]" /></div>
         <a className="flex min-h-10 items-center justify-center rounded-[9px] transition hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#708876]" href="/api/auth/google">
