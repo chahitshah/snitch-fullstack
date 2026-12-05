@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import Navbar from "../../../components/Navbar.jsx";
@@ -28,7 +28,7 @@ function ProductCard({ product }) {
   const inStock = Number(product.stock) > 0;
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-[#e4e6df] bg-white shadow-[0_2px_12px_rgb(34_43_34_/_4%)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgb(34_43_34_/_10%)]">
+    <Link to={`/products/${product._id || product.id}`} className="group block overflow-hidden rounded-2xl border border-[#e4e6df] bg-white no-underline shadow-[0_2px_12px_rgb(34_43_34_/_4%)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgb(34_43_34_/_10%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#708876]">
       <div className="relative aspect-[4/3] overflow-hidden bg-[#f0f2ec]">
         {image ? (
           <img
@@ -59,7 +59,7 @@ function ProductCard({ product }) {
           <span className="shrink-0">{inStock ? `${product.stock} available` : "Currently unavailable"}</span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }
 
@@ -100,9 +100,9 @@ export default function AllProducts() {
 
   useEffect(() => {
     loadProducts();
-    // Load once when the catalog opens; Redux keeps the fetched products available to the rest of the app.
+    // Refresh the public catalog each time this page is entered.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [handleGetAllProducts]);
 
   const visibleProducts = useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
@@ -119,31 +119,8 @@ export default function AllProducts() {
   return (
     <div className="min-h-dvh bg-[#f5f5f1]">
       <Navbar />
-      <main className="mx-auto max-w-7xl px-4 pb-14 pt-8 sm:px-6 sm:pt-10 lg:px-8">
-        <section className="relative overflow-hidden rounded-3xl bg-[#314d3b] px-6 py-8 text-white sm:px-10 sm:py-10">
-          <div className="pointer-events-none absolute -right-16 -top-28 size-80 rounded-full border border-white/10" />
-          <div className="pointer-events-none absolute -right-2 -top-16 size-52 rounded-full border border-white/10" />
-          <div className="relative max-w-2xl">
-            {user?.role === "seller" ? (
-              <>
-                <p className="mb-3 text-sm font-medium text-white/85">Welcome back, {user.fullname || "seller"}</p>
-                <p className="mb-2 text-[11px] font-bold uppercase tracking-[1.6px] text-[#c5d3c3]">Seller dashboard</p>
-                <h1 className="text-3xl font-semibold tracking-[-1.4px] sm:text-4xl">Your store at a glance.</h1>
-                <p className="mt-3 max-w-xl text-sm leading-6 text-white/75 sm:text-base">Manage your listings and see what shoppers can discover across the Snitch marketplace.</p>
-              </>
-            ) : (
-              <>
-                {user?.fullname && <p className="mb-3 text-sm font-medium text-white/85">Welcome, {user.fullname}</p>}
-                <p className="mb-2 text-[11px] font-bold uppercase tracking-[1.6px] text-[#c5d3c3]">Snitch marketplace</p>
-                <h1 className="text-3xl font-semibold tracking-[-1.4px] sm:text-4xl">Find your next favourite.</h1>
-                <p className="mt-3 max-w-xl text-sm leading-6 text-white/75 sm:text-base">Explore products from independent sellers, made to bring a little more joy to your everyday.</p>
-              </>
-            )}
-          </div>
-          <div aria-hidden="true" className="absolute bottom-8 right-12 hidden size-24 rotate-12 place-items-center rounded-3xl border border-white/20 bg-white/5 text-4xl text-white/70 lg:grid">✳</div>
-        </section>
-
-        <section className="mt-8" aria-labelledby="catalog-heading">
+      <main className="mx-auto max-w-7xl px-4 pb-10 pt-5 sm:px-6 sm:pt-7 lg:px-8">
+        <section aria-labelledby="catalog-heading">
           {location.state?.notice && (
             <p className="mb-5 rounded-xl border border-[#d7e3d4] bg-[#f1f6ef] px-4 py-3 text-sm font-medium text-[#36583c]" role="status">
               {location.state.notice}
@@ -155,7 +132,7 @@ export default function AllProducts() {
                 <p className="text-xs font-semibold uppercase tracking-[1.2px] text-[#718071]">The collection</p>
                 <h2 className="mt-1 text-2xl font-semibold tracking-[-0.8px] text-[#20231f]" id="catalog-heading">All products</h2>
                 <p className="mt-1 text-sm text-[#777b74]" aria-live="polite">
-                  {isLoading ? "Finding the collection…" : `${visibleProducts.length} ${visibleProducts.length === 1 ? "piece" : "pieces"} to explore`}
+                  {isLoading ? "Finding the collectionâ€¦" : `${visibleProducts.length} ${visibleProducts.length === 1 ? "piece" : "pieces"} to explore`}
                 </p>
               </div>
               {user?.role === "seller" && (
@@ -206,7 +183,7 @@ export default function AllProducts() {
                 <svg aria-hidden="true" className="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.6"><path strokeLinecap="round" strokeLinejoin="round" d="m3 16 5-5 4 4 3-3 6 6M5 20h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z" /></svg>
               </span>
               <h3 className="mt-4 text-lg font-semibold text-[#20231f]">{search ? "No matches found" : "The shelves are waiting"}</h3>
-              <p className="mx-auto mt-1 max-w-md text-sm leading-6 text-[#777b74]">{search ? "Try another search or clear your query to see all products." : "There aren’t any products here yet. Check back soon for something lovely."}</p>
+              <p className="mx-auto mt-1 max-w-md text-sm leading-6 text-[#777b74]">{search ? "Try another search or clear your query to see all products." : "There arenâ€™t any products here yet. Check back soon for something lovely."}</p>
               {search ? (
                 <button className="mt-4 text-sm font-semibold text-[#36583c] underline decoration-[#c2d0c0] underline-offset-4 hover:text-[#263d2e]" onClick={() => setSearch("")} type="button">Clear search</button>
               ) : user?.role === "seller" ? (

@@ -23,7 +23,19 @@ export default function Login() {
 
     try {
       const user = await handleLogin(credentials);
-      navigate(user?.role === "seller" ? "/products/all" : "/welcome", { replace: true });
+      const pendingAction = location.state?.pendingAction;
+      const returnPath = location.state?.from;
+      if (pendingAction?.type === "cart" || pendingAction?.type === "buy") {
+        navigate(returnPath || `/products/${pendingAction.productId}`, {
+          replace: true,
+          state: {
+            notice: pendingAction.type === "buy" ? "Sign in successful. You can continue your purchase." : "Sign in successful. You can add this item to your cart.",
+            pendingAction,
+          },
+        });
+      } else {
+        navigate(location.state?.from || "/products/all", { replace: true });
+      }
     } catch (requestError) {
       const responseData = requestError.response?.data;
       setError(

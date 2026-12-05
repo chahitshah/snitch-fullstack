@@ -22,3 +22,10 @@ export async function getAllProducts()
     return response.data
 }
 
+export async function getProductById(productId)
+{
+    const response = await productsapi.get(`/products/${productId}`)
+
+    return response.data
+}
+

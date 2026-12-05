@@ -1,25 +1,49 @@
+
+import { useCallback } from "react";
 import { useDispatch } from "react-redux";
-import { addProduct,setProducts } from "../state/product.slice.js";
-import { createProduct,getAllProducts } from "../services/products.api.js";
+
+import {
+    addProduct,
+    setProducts,
+    setSelectedProduct
+} from "../state/product.slice.js";
+
+import {
+    createProduct,
+    getAllProducts,
+    getProductById
+} from "../services/products.api.js";
 
 export const useProduct = () => {
     const dispatch = useDispatch();
 
-    async function handleCreateProduct(formData) {
+    const handleCreateProduct = useCallback(async (formData) => {
         const data = await createProduct(formData);
 
         dispatch(addProduct(data.product));
 
         return data;
-    }
+    }, [dispatch]);
 
-    async function handleGetAllProducts()
-    {
-        const data = await getAllProducts()
+    const handleGetAllProducts = useCallback(async () => {
+        const data = await getAllProducts();
+
         dispatch(setProducts(data.products));
 
-        return data 
-    }
+        return data;
+    }, [dispatch]);
 
-    return { handleCreateProduct,handleGetAllProducts };
+    const handleGetProductByID = useCallback(async (productId) => {
+        const data = await getProductById(productId);
+
+        dispatch(setSelectedProduct(data.product));
+
+        return data;
+    }, [dispatch]);
+
+    return {
+        handleCreateProduct,
+        handleGetAllProducts,
+        handleGetProductByID
+    };
 };

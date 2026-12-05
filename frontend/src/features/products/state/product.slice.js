@@ -1,3 +1,4 @@
+
 import { createSlice } from "@reduxjs/toolkit";
 
 const productSlice = createSlice({
@@ -5,6 +6,7 @@ const productSlice = createSlice({
 
     initialState: {
         products: [],
+        selectedProduct: null,
         loading: false,
         error: null
     },
@@ -12,6 +14,14 @@ const productSlice = createSlice({
     reducers: {
         setProducts: (state, action) => {
             state.products = action.payload;
+        },
+
+        setSelectedProduct: (state, action) => {
+            state.selectedProduct = action.payload;
+        },
+
+        clearSelectedProduct: (state) => {
+            state.selectedProduct = null;
         },
 
         addProduct: (state, action) => {
@@ -30,6 +40,8 @@ const productSlice = createSlice({
 
 export const {
     setProducts,
+    setSelectedProduct,
+    clearSelectedProduct,
     addProduct,
     setLoading,
     setError

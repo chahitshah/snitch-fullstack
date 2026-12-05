@@ -11,6 +11,8 @@ import ResetPassword from "../features/auth/components/pages/ResetPassword.jsx";
 
 import CreateProduct from "../features/products/pages/CreateProduct.jsx";
 import AllProducts from "../features/products/pages/AllProducts.jsx";
+import Home from "../features/products/pages/Home.jsx";
+import ProductDetails from "../features/products/pages/ProductDetails.jsx";
 
 import ProtectedRoute from "../components/ProtectedRoute.jsx";
 import { useAuth } from "../features/auth/hook/useAuth.js";
@@ -31,7 +33,7 @@ export default function AppRoutes() {
       <AuthInitializer />
       <Routes>
         {/* Public routes */}
-        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/" element={<Home />} />
         <Route path="/welcome" element={<Welcome />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
@@ -39,6 +41,7 @@ export default function AppRoutes() {
         <Route path="/verify-reset-otp" element={<VerifyResetOTP />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/products/all" element={<AllProducts />} />
+        <Route path="/products/:productId" element={<ProductDetails />} />
 
         {/* Authenticated routes */}
         <Route element={<ProtectedRoute />}>

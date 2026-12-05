@@ -45,7 +45,7 @@ export default function Navbar() {
   }
 
   const navigationItems = [
-    { label: "Home", to: user?.role === "seller" ? "/products/all" : "/welcome" },
+    { label: "Home", to: "/products/all" },
     ...(user?.role === "seller"
       ? [{ label: "Seller studio", mobileLabel: "Sell", to: "/products/create" }]
       : []),
@@ -101,7 +101,7 @@ export default function Navbar() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <Link
             className="inline-flex shrink-0 items-center gap-2 font-bold tracking-[-0.8px] text-[#20231f] no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#708876]"
-            to="/welcome"
+            to="/products/all"
             aria-label="Snitch home"
           >
             <span className="grid size-8 place-items-center rounded-[10px] bg-[#314d3b] font-serif text-[21px] leading-none text-white" aria-hidden="true">s</span>

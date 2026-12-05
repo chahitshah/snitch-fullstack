@@ -1,4 +1,4 @@
-
+import mongoose from "mongoose";
 import productModel from "../models/product.model.js";
 import { uploadImage } from "../services/imagekit.service.js";
 
@@ -85,6 +85,47 @@ export const getAllProducts = async (req, res) => {
         return res.status(500).json({
             success: false,
             message: "Failed to fetch products"
+        });
+    }
+};
+
+
+
+
+export const getProductById = async (req, res) => {
+    try {
+        const { productId } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(productId)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid product ID"
+            });
+        }
+
+        const product = await productModel
+            .findById(productId)
+            .populate("seller", "fullname");
+
+        if (!product) {
+            return res.status(404).json({
+                success: false,
+                message: "Product not found"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Product fetched successfully",
+            product
+        });
+
+    } catch (err) {
+        console.error("Get product by ID error:", err);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch product"
         });
     }
 };
